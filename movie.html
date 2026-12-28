@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кинонавигатор — фильм</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101116;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px;
+      border-bottom: 1px solid #292a32;
+      font-size: 23px;
+      font-weight: bold;
+    }
+    main {
+      max-width: 900px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+    .movie {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+    .poster {
+      width: 220px;
+      min-height: 310px;
+      border-radius: 12px;
+      background: linear-gradient(145deg,#543b80,#171923);
+      display: grid;
+      place-items: center;
+      font-size: 65px;
+    }
+    .info { flex: 1; min-width: 240px; }
+    h1 { font-size: 32px; }
+    .description { color: #b9bac5; line-height: 1.6; }
+    .player {
+      margin-top: 35px;
+      aspect-ratio: 16 / 9;
+      background: #050507;
+      border: 1px solid #30313b;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      color: #aaa;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      color: #b59aff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>🎬 Кинонавигатор</header>
+
+  <main>
+    <section class="movie">
+      <div class="poster">🎬</div>
+      <div class="info">
+        <h1 id="title">Название фильма</h1>
+        <p id="type">Фильм</p>
+        <p class="description" id="description">
+          Описание фильма появится здесь.
+        </p>
+      </div>
+    </section>
+
+    <section class="player">
+      <div>
+        <div style="font-size:45px">▶</div>
+        <p>Видеоплеер будет подключён здесь</p>
+      </div>
+    </section>
+
+    <a class="back" href="/">← На главную</a>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    document.getElementById("title").textContent =
+      params.get("title") || "Название фильма";
+    document.getElementById("type").textContent =
+      params.get("type") || "Фильм";
+    document.getElementById("description").textContent =
+      params.get("description") || "Описание фильма появится здесь.";
+  </script>
+</body>
+</html>
+
+
+
+
+
