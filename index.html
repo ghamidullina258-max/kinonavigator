@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кинонавигатор — фильмы и сериалы</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:#fff;font-family:Arial,sans-serif}
+header{background:#19191f;padding:22px 6%;border-bottom:1px solid #303039}
+.logo{font-size:27px;font-weight:bold;color:#f5c518}
+.logo span{color:white}
+nav{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+nav a{color:#ccc;text-decoration:none}
+.hero{padding:55px 6%;background:linear-gradient(110deg,#24202d,#111116)}
+.hero h1{font-size:38px;margin:0 0 12px}
+.hero p{color:#bbb;font-size:16px}
+.search{display:flex;max-width:650px;margin-top:25px}
+.search input{flex:1;min-width:0;padding:16px;border:0;border-radius:9px 0 0 9px;background:#292932;color:white;font-size:16px;outline:none}
+.search button{border:0;background:#f5c518;color:#171717;font-weight:bold;padding:0 23px;border-radius:0 9px 9px 0;cursor:pointer}
+main{padding:35px 6%}
+.section-title{font-size:25px;margin-bottom:22px}
+.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px}
+.card{background:#1c1c24;border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 8px 25px #0008}
+.poster{height:245px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-weight:bold;font-size:22px;position:relative;background:linear-gradient(145deg,#4c2639,#17131e)}
+.poster.gold{background:linear-gradient(145deg,#76532b,#211a17)}
+.poster.blue{background:linear-gradient(145deg,#174b69,#111b2c)}
+.poster.red{background:linear-gradient(145deg,#722c36,#21131c)}
+.poster.purple{background:linear-gradient(145deg,#533b78,#171522)}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 65%)}
+.poster span{position:relative;z-index:1;text-shadow:0 2px 8px #000}
+.info{padding:14px}
+.info h3{font-size:16px;margin:0 0 8px}
+.year{color:#aaa;font-size:13px}
+.tag{display:inline-block;margin-top:10px;background:#34343e;color:#ddd;padding:5px 9px;border-radius:5px;font-size:12px}
+.empty{color:#aaa;padding:25px 0}
+.details{display:none;background:#1c1c24;border-radius:14px;padding:25px;margin-top:30px}
+.details h2{margin-top:0}
+.details p{color:#ccc;line-height:1.6}
+.watch{background:#f5c518;color:#171717;padding:14px 22px;border:0;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer}
+.close{float:right;background:#333;color:white;border:0;padding:8px 13px;border-radius:7px;cursor:pointer}
+.player{display:none;margin-top:20px;background:#080808;border:1px solid #444;border-radius:10px;min-height:220px;align-items:center;justify-content:center;text-align:center;padding:25px;color:#ccc}
+footer{text-align:center;padding:30px;color:#777;border-top:1px solid #292932;margin-top:45px}
+max-width:600px{
+.hero{padding:38px 5%}
+.hero h1{font-size:29px}
+main{padding:28px 5%}
+.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.poster{height:210px;font-size:18px}
+.info{padding:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">🎬 Кино<span>навигатор</span></div>
+<a href="#catalog">Каталог фильмов</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Твой мир кино</h1>
+<p>Ищи любимые фильмы, открывай новые истории и выбирай, что посмотреть.</p>
+<div class="search">
+<input id="search" type="text" placeholder="Введите название фильма...">
+<button onclick="searchFilms()">Найти</button>
+</div>
+</section>
+
+<main id="catalog">
+<h2 class="section-title">🍿 Каталог фильмов</h2>
+<div class="catalog" id="films"></div>
+
+<div class="details" id="details">
+<button class="close" onclick="closeDetails()">Закрыть ✕</button>
+<h2 id="detailTitle"></h2>
+<p id="detailYear"></p>
+<p id="detailDescription"></p>
+<button class="watch" onclick="showPlayer()">🎬 Смотреть</button>
+<div class="player" id="player">
+<div>
+<h3>▶ Видеоплеер</h3>
+<p>Источник видео пока не подключён.<br
+сь будет воспроизводиться фильм
+
+
+
+
+
